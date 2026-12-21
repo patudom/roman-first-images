@@ -97,18 +97,18 @@ function comparisonLayer(key: ComparisonKey | null) {
   if (key === null || comparisonsWtml === null) {
     return undefined;
   }
-  // getImagesetByName matches any imageset whose name contains this one, so iset must be the full name
   const comparison = comparisons[key];
   if (comparison === undefined) {
     console.warn(`Unknown comparison key: ${key}`);
     return undefined;
   }
-  const imageset = WWTControl.singleton.getImagesetByName(comparison.iset);
-  if (imageset === null) {
+  // an exact match among the comparisons wtml's own layers (not WWT's getImagesetByName, which matches any loaded
+  // imageset whose name contains this one)
+  const layer = comparisonsWtml.imagesetLayers.find((layer) => layer.get_imageSet()?.get_name() === comparison.iset);
+  if (layer === undefined) {
     console.warn(`No loaded imageset for comparison ${key}`);
-    return undefined;
   }
-  return comparisonsWtml.imagesetLayers.find((layer) => layer.get_imageSet()?.get_url() === imageset.get_url());
+  return layer;
 }
 
 /** the comparison's place in the comparisons wtml, for its thumbnail and position */

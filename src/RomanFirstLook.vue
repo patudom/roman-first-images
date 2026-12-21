@@ -1047,7 +1047,7 @@ import { useGtagConsent } from "./privacy/useGtagConsent";
 import { usePrivacy } from "./privacy/usePrivacy";
 import { useDisplay, useTheme } from "vuetify";
 import { useBrightnessContrast } from "./composables/useBrightnessContrast";
-import { isTileBigEnough, objectInView, patchSlewMover, placeInView } from "./wwt-hacks";
+import { isTileBigEnough, objectInView, patchSlewMover, placeInView, setBackgroundImageset, setForegroundImageset } from "./wwt-hacks";
 import { type ComparisonOption, type ItemSelectionType, type TourStepOptions, type TourSetup, type SliderLeftChoice, type SliderRightChoice, type DockButton } from "./types";
 
 type SheetType = "text" | "video";
@@ -1267,7 +1267,7 @@ function setMainImage(index: number) {
   const place = topLevelPlaces[index];
   const imageset = place?.get_backgroundImageset() ?? place?.get_studyImageset();
   if (imageset) {
-    store.setForegroundImageByName(imageset.get_name());
+    setForegroundImageset(imageset);
   }
 }
 
@@ -1449,7 +1449,7 @@ onMounted(() => {
         if (children !== null) {
           const item = children[0];
           if (item instanceof Imageset) {
-            store.setBackgroundImageByName(item.get_name());
+            setBackgroundImageset(item);
           }
         }
       });
@@ -1582,7 +1582,7 @@ function itemInView(item: Item, fraction = 0.0): boolean {
 
 function handleSelection(item: Thumbnail, selection: ItemSelectionType, instant = selection === "dblclick") {
   if (item instanceof Imageset) {
-    store.setForegroundImageByName(item.get_name());
+    setForegroundImageset(item);
   } else if (item instanceof Place) {
     const index = topLevelPlaces.indexOf(item);
     if (index !== -1) {
@@ -1916,7 +1916,7 @@ watch(mode, (newMode: Mode, oldMode: Mode) => {
   const place = topLevelPlaces[newMode];
   const iset = place.get_studyImageset();
   if (iset) {
-    store.setForegroundImageByName(iset.get_name());
+    setForegroundImageset(iset);
   }
   // a comparison belongs to its image. The image picker takes it down itself (pickImage), but the title's menu and the
   // labels on the sky only move the camera, and the old image's comparison stayed up, the comparison picker showing it

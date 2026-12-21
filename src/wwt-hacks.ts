@@ -1,7 +1,7 @@
 /* eslint-disable indent */
 /* eslint-disable @typescript-eslint/consistent-generic-constructors */
 /* eslint-disable no-var */
-import { Place, CameraParameters, RenderContext, Tile, WWTControl } from "@wwtelescope/engine";
+import { Imageset, Place, CameraParameters, RenderContext, Tile, WWTControl } from "@wwtelescope/engine";
 import { Classification, ImageSetType, SolarSystemObjects } from "@wwtelescope/engine-types";
 import { engineStore } from "@wwtelescope/engine-pinia";
 import { D2R, R2D, distance } from "@wwtelescope/astro";
@@ -14,6 +14,18 @@ declare global {
     gotoView: typeof gotoView;
     setupMouseListener: typeof setupMouseListener;
   }
+}
+
+// WWT's set{Fore,Back}groundImageByName pick the first loaded imageset whose name *contains* the one asked for, so
+// "Large Magellanic Cloud" could get a comparison named "N119 in the Large Magellanic Cloud", depending on which wtml
+// loaded first. Every caller already holds the imageset, so set it directly and names can be anything. (The store
+// picks up the change itself: it re-reads both from the render context every frame.)
+export function setForegroundImageset(imageset: Imageset) {
+  WWTControl.singleton.renderContext.set_foregroundImageset(imageset);
+}
+
+export function setBackgroundImageset(imageset: Imageset) {
+  WWTControl.singleton.renderContext.set_backgroundImageset(imageset);
 }
 
 /** a view in a WTML Place's units: RA in hours, as its RA; roll in radians, as its Rotation */
