@@ -46,6 +46,8 @@
       MeanRadius="0"
       ReferenceFrame="">
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-opo0834a.jpg    </ThumbnailUrl>
+      <Credits>NASA, ESA, and The Hubble Heritage Team (STScI/AURA)</Credits>
+      <CreditsUrl>https://esahubble.org/images/opo0834a/</CreditsUrl>
     </ImageSet>
   </Place>
 
