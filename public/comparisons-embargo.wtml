@@ -4,7 +4,7 @@
   Searchable="True"
   Type="Sky"
   Browseable="True">
-  <Place Name="Cosmic Cliffs (Hubble)"
+  <Place Name="Cosmic Cliffs (Hubble, visible)"
     DataSetType="Sky"
     RA="10.61572424"
     Dec="-58.63687349999999"
@@ -24,7 +24,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="0"
-      Name="Cosmic Cliffs (Hubble)"
+      Name="Cosmic Cliffs (Hubble, visible)"
       Url="https://data1.wwtassets.org/vamp/Hubble-opo0834aL{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -50,7 +50,7 @@
   </Place>
 
 
-  <Place Name="Cosmic Cliffs (Webb)"
+  <Place Name="Cosmic Cliffs (Webb, IR)"
     DataSetType="Sky"
     RA="10.614202486597236"
     Dec="-58.62016759655853"
@@ -70,7 +70,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="0"
-      Name="Cosmic Cliffs (Webb)"
+      Name="Cosmic Cliffs (Webb, IR)"
       Url="https://data1.wwtassets.org/feeds/jwst/weic2205a/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -95,7 +95,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Orion Nebula (Hubble)"
+  <Place Name="Orion Nebula (Hubble, visible)"
     DataSetType="Sky"
     RA="5.586111111111109"
     Dec="-5.41333333333333"
@@ -115,7 +115,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="Orion Nebula (Hubble)"
+      Name="Orion Nebula (Hubble, visible)"
       Url="http://r{S:0}.ortho.tiles.virtualearth.net/tiles/wsa0000011320{Q}?g=138"
       DemUrl=""
       BaseTileLevel="0"
@@ -140,7 +140,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="N119 in the Large Magellanic Cloud [eso]"
+  <Place Name="Spiral Shaped H II region (Ground, visible)"
     DataSetType="Sky"
     RA="5.319285514718814"
     Dec="-69.24258176797188"
@@ -156,11 +156,11 @@
     Target="Undefined"
     ViewTarget="0, 0, 0"
     TargetReferenceFrame="">
-    <Description><![CDATA[N119 is an &quot;H II region&quot; in the LMC. The most remarkable characteristic is its pronounced spiral shape that is reminiscent of a barred spiral galaxy. It is quite large, about 400 x 600 light-years, and it is situated at the northern side of the stellar bar of the Large Magellanic Cloud, near the centre of rotation of the neutral hydrogen in this galaxy. It is this bar that is responsible for the much higher star density in the lower half of the full-field photo.  ]]></Description>
+    <Description><![CDATA[N119 is an &quot;H II region&quot; in the LMC. The most remarkable characteristic is its pronounced spiral shape that is reminiscent of a barred spiral galaxy. It is quite large, about 400 x 600 light-years, and it is situated at the northern side of the stellar bar of the Large Magellanic Cloud, near the centre of rotation of the neutral hydrogen in this galaxy. It is this bar that is responsible for the much higher star density in the lower half of the full-field photo. (MPG/ESO Telescope) ]]></Description>
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="N119 in the Large Magellanic Cloud [eso]"
+      Name="Spiral Shaped H II region (Ground, visible)"
       Url="https://data1.wwtassets.org/feeds/eso/eso9931c/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -185,7 +185,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="N132D [chandra]"
+  <Place Name="Supernova Remnant N132D (Chandra, X-ray)"
     DataSetType="Sky"
     RA="5.4172936455437295"
     Dec="-69.643719970143"
@@ -205,7 +205,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="XRay"
-      Name="N132D [chandra]"
+      Name="Supernova Remnant N132D (Chandra, X-ray)"
       Url="https://data1.wwtassets.org/vamp/Chandra-388L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -230,7 +230,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Hubble Large Magellanic Cloud NGC 1872 [hubble]"
+  <Place Name="Globular Cluster NGC 1872 (Hubble, visible)"
     DataSetType="Sky"
     RA="5.219793635893332"
     Dec="-69.3124434467"
@@ -250,7 +250,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="Hubble Large Magellanic Cloud NGC 1872 [hubble]"
+      Name="Globular Cluster NGC 1872 (Hubble, visible)"
       Url="https://data1.wwtassets.org/vamp/Hubble-potw1013aL{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -275,7 +275,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Hubble Large Magellanic Cloud NGC 1898 [hubble]"
+  <Place Name="Globular Cluster NGC 1898 (Hubble, visible)"
     DataSetType="Sky"
     RA="5.278630922306668"
     Dec="-69.6564640254"
@@ -295,7 +295,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="Hubble Large Magellanic Cloud NGC 1898 [hubble]"
+      Name="Globular Cluster NGC 1898 (Hubble, visible)"
       Url="https://data1.wwtassets.org/vamp/Hubble-potw1840aL{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -320,7 +320,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="SNR 0519-69.0 [chandra]"
+  <Place Name="Supernova Remnant (Chandra, X-ray)"
     DataSetType="Sky"
     RA="5.326275246579595"
     Dec="-69.03452599737506"
@@ -342,7 +342,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="XRay"
-      Name="SNR 0519-69.0 [chandra]"
+      Name="Supernova Remnant (Chandra, X-ray)"
       Url="https://data1.wwtassets.org/feeds/chandra/2022-snr0519/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -367,7 +367,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="The Large Magellanic Cloud revealed by VISTA [eso]"
+  <Place Name="Large Magellanic Cloud (Ground, visible + IR)"
     DataSetType="Sky"
     RA="5.419556622906693"
     Dec="-70.0727064369465"
@@ -387,7 +387,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Gamma"
-      Name="The Large Magellanic Cloud revealed by VISTA [eso]"
+      Name="Large Magellanic Cloud (Ground, visible + IR)"
       Url="https://data1.wwtassets.org/feeds/eso/eso1914a/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -412,7 +412,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="The Dusty Galaxy NGC 1316 [hubble]"
+  <Place Name="Dusty Galaxy Center (Hubble, visible)"
     DataSetType="Sky"
     RA="3.3783333333333303"
     Dec="-37.2072222222222"
@@ -432,7 +432,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="The Dusty Galaxy NGC 1316 [hubble]"
+      Name="Dusty Galaxy Center (Hubble, visible)"
       Url="http://r{S:0}.ortho.tiles.virtualearth.net/tiles/wsa0000001230{Q}?g=138"
       DemUrl=""
       BaseTileLevel="0"
@@ -457,7 +457,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Famous Fornax Galaxy [radio]"
+  <Place Name="Fornax A (VLA, Radio)"
     DataSetType="Sky"
     RA="3.37501494291"
     Dec="-37.21514824668936"
@@ -477,7 +477,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Radio"
-      Name="Famous Fornax Galaxy [radio]"
+      Name="Fornax A (VLA, Radio)"
       Url="https://data1.wwtassets.org/feeds/nrao/nrao_nrao_gallery53a/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -502,7 +502,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Revealing the galactic secrets of NGC 1316 [eso]"
+  <Place Name="Fornax Cluster (Ground, visible)"
     DataSetType="Sky"
     RA="3.39688437616066"
     Dec="-36.982188039578276"
@@ -518,11 +518,11 @@
     Target="Undefined"
     ViewTarget="0, 0, 0"
     TargetReferenceFrame="">
-    <Description><![CDATA[Countless galaxies vie for attention in this dazzling image of the Fornax Cluster, some appearing only as pinpricks of light while others dominate the foreground. One of these is the lenticular galaxy NGC 1316. The turbulent past of this much-studied galaxy has left it with a delicate structure of loops, arcs and rings that astronomers have now imaged in greater detail than ever before with the VLT Survey Telescope. This image was processed with the VST-Tube data reduction program. Note that the bright stars in this image are surrounded by round features, some orange and some pale blue or white, that are caused by reflections within the telescope and camera optics. These artifacts are not real celestial objects.  ]]></Description>
+    <Description><![CDATA[Countless galaxies vie for attention in this dazzling image of the Fornax Cluster, some appearing only as pinpricks of light while others dominate the foreground. One of these is the lenticular galaxy NGC 1316. The turbulent past of this much-studied galaxy has left it with a delicate structure of loops, arcs and rings that astronomers have now imaged in greater detail than ever before with the VLT Survey Telescope. This image was processed with the VST-Tube data reduction program. Note that the bright stars in this image are surrounded by round features, some orange and some pale blue or white, that are caused by reflections within the telescope and camera optics. These artifacts are not real celestial objects. (VST) ]]></Description>
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="Revealing the galactic secrets of NGC 1316 [eso]"
+      Name="Fornax Cluster (Ground, visible)"
       Url="https://data1.wwtassets.org/feeds/eso/eso1734a/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -548,7 +548,7 @@
   </Place>
 
 
-  <Place Name="IRS 3 Field (NIRCam image) [jwst]"
+  <Place Name="Sagittarius A* (Webb)"
     DataSetType="Sky"
     RA="17.761223931038174"
     Dec="-29.00776379430117"
@@ -568,7 +568,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="0"
-      Name="IRS 3 Field (NIRCam image) [jwst]"
+      Name="Sagittarius A* (Webb)"
       Url="https://data1.wwtassets.org/feeds/jwst/weic2617c/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -593,7 +593,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Galactic Centre [hubble]"
+  <Place Name="Sagittarius A* (Hubble)"
     DataSetType="Sky"
     RA="17.76117130840001"
     Dec="-29.0086209331"
@@ -613,7 +613,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Gamma"
-      Name="Galactic Centre [hubble]"
+      Name="Sagittarius A* (Hubble)"
       Url="https://data1.wwtassets.org/vamp/Hubble-heic1606aL{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -638,7 +638,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Stars around Sgr A* in July 2021 [eso]"
+  <Place Name="Sagittarius A* (Ground)"
     DataSetType="Sky"
     RA="17.761117420207086"
     Dec="-29.00741525318891"
@@ -658,7 +658,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="Stars around Sgr A* in July 2021 [eso]"
+      Name="Sagittarius A* (Ground)"
       Url="https://data1.wwtassets.org/feeds/eso/eso2119e/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -683,7 +683,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Sgr A West 3.6cm (Radio) [radio]"
+  <Place Name="Sagittarius A* (Radio)"
     DataSetType="Sky"
     RA="17.761119697599995"
     Dec="-29.0077462072"
@@ -703,7 +703,7 @@
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Radio"
-      Name="Sgr A West 3.6cm (Radio) [radio]"
+      Name="Sagittarius A* (Radio)"
       Url="http://r{S:0}.ortho.tiles.virtualearth.net/tiles/wsa0000011330{Q}?g=138"
       DemUrl=""
       BaseTileLevel="0"
@@ -728,7 +728,7 @@
     </ImageSet>
   </Place>
 
-  <Place Name="Sagittarius A* Swarm [chandra]"
+  <Place Name="Sagittarius A* (Chandra)"
     DataSetType="Sky"
     RA="17.76114885820313"
     Dec="-29.002905589271"
@@ -750,7 +750,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="XRay"
-      Name="Sagittarius A* Swarm [chandra]"
+      Name="Sagittarius A* (Chandra)"
       Url="https://data1.wwtassets.org/feeds/chandra/2018-sgra_swarm/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -775,7 +775,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="HAWK-I view of the Milky Way’s central region [eso]"
+  <Place Name="Galactic Center (Ground)"
     DataSetType="Sky"
     RA="17.7599871745714"
     Dec="-28.99818596273819"
@@ -795,7 +795,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="0"
-      Name="HAWK-I view of the Milky Way’s central region [eso]"
+      Name="Galactic Center (Ground)"
       Url="https://data1.wwtassets.org/feeds/eso/eso1920a/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -820,7 +820,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="Galactic Center [chandra]"
+  <Place Name="Galactic Center (Chandra)"
     DataSetType="Sky"
     RA="17.755818773333303"
     Dec="-29.0458941"
@@ -840,7 +840,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="XRay"
-      Name="Galactic Center [chandra]"
+      Name="Galactic Center (Chandra)"
       Url="https://data1.wwtassets.org/vamp/Chandra-109L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -865,7 +865,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="Milky Way [hubble+spitzer]"
+  <Place Name="Galactic Center (Hubble + Spitzer)"
     DataSetType="Sky"
     RA="17.762606066333305"
     Dec="-28.9065426141"
@@ -885,7 +885,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Gamma"
-      Name="Milky Way [hubble+spitzer]"
+      Name="Galactic Center (Hubble + Spitzer)"
       Url="https://data1.wwtassets.org/vamp/Hubble-opo0902aL{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -910,7 +910,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="Milky Way [hubble]"
+  <Place Name="Galactic Center (Hubble)"
     DataSetType="Sky"
     RA="17.7583534726"
     Dec="-28.9882482738"
@@ -930,7 +930,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Gamma"
-      Name="Milky Way [hubble]"
+      Name="Galactic Center (Hubble)"
       Url="https://data1.wwtassets.org/vamp/Hubble-opo0902bL{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -955,7 +955,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="Galactic Center 90cm (Radio) [radio]"
+  <Place Name="Galactic Center (Radio)"
     DataSetType="Sky"
     RA="17.766219000000007"
     Dec="-28.9674416572"
@@ -975,7 +975,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Radio"
-      Name="Galactic Center 90cm (Radio) [radio]"
+      Name="Galactic Center (Radio)"
       Url="http://r{S:0}.ortho.tiles.virtualearth.net/tiles/wsa0000011322{Q}?g=138"
       DemUrl=""
       BaseTileLevel="0"
@@ -1000,7 +1000,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="JWST Brick with stars"
+  <Place Name="The Brick (Webb)"
     DataSetType="Sky"
     RA="17.769039773402046"
     Dec="-28.71276706937388"
@@ -1014,7 +1014,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="False"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="JWST Brick with stars"
+      Name="The Brick (Webb)"
       Url="https://projects.cosmicds.cfa.harvard.edu/cds-website/wwt-content/JWST-Brick-wstars/{1}/{3}/{3}_{2}.png"
       BaseTileLevel="0"
       TileLevels="5"
@@ -1036,7 +1036,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="Arches Cluster [hubble]"
+  <Place Name="Densest Star Cluster (Hubble)"
     DataSetType="Sky"
     RA="17.7640129372667"
     Dec="-28.8216643225"
@@ -1056,7 +1056,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="Visible"
-      Name="Arches Cluster [hubble]"
+      Name="Densest Star Cluster (Hubble)"
       Url="https://data1.wwtassets.org/vamp/Hubble-potw1521aL{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
@@ -1081,7 +1081,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     </ImageSet>
   </Place>
 
-  <Place Name="Sagittarius B2 (MIRI image) [jwst]"
+  <Place Name="Huge Star-Forming Cloud (Webb)"
     DataSetType="Sky"
     RA="17.788952934921547"
     Dec="-28.398049426276465"
@@ -1101,7 +1101,7 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
     <ImageSet Generic="false"
       DataSetType="Sky"
       BandPass="0"
-      Name="Sagittarius B2 (MIRI image) [jwst]"
+      Name="Huge Star-Forming Cloud (Webb)"
       Url="https://data1.wwtassets.org/feeds/jwst/weic2520b/L{1}X{2}Y{3}.png"
       DemUrl=""
       BaseTileLevel="0"
