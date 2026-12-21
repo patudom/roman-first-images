@@ -31,9 +31,7 @@
       </tab-page>
     </define-info-pages>
     <define-controls>
-      <div
-        id="options-content"
-      >
+      <div id="options-content">
         <!-- an X everywhere, also on phones and tablets where the bar's Controls button closes it too, for anyone who
              doesn't think to press that again -->
         <v-tooltip
@@ -139,7 +137,9 @@
               </span>
             </template>
           </v-checkbox>
+          <!-- not offered on phones (isMobile; see the watcher on it) -->
           <v-checkbox
+            v-if="!isMobile"
             v-model="showCoordinates"
             class="options-coordinates"
             color="gray"
@@ -173,7 +173,9 @@
           hide-details
           density="compact"
         ></v-checkbox>
+        <!-- not offered on phones (isMobile; see the watcher on it) -->
         <v-checkbox
+          v-if="!isMobile"
           v-model="showComparisonPicker"
           label="Comparison Images"
           :disabled="tellMeMoreComparisons.length == 0"
@@ -315,8 +317,8 @@
 
         <div id="top-content">
           <div
-            id="left-buttons"
             v-if="!(hideUI || barLayout)"
+            id="left-buttons"
             v-hide="hideUI"
           >
             <!-- in the dock's order (Tour, Controls, About Image, Information, Pick Image); on phones and tablets
@@ -473,11 +475,14 @@
                 </v-list-item>
               </v-list>
             </v-menu>
+            <!-- The menu's rows are drawn only as they scroll into view, so without a set width it widens and narrows
+              to fit the longest name showing. 24rem fits the longest list (the Galactic Center's, 379px); the field's
+              width wins where it's wider, and the screen's where that's narrower. -->
             <v-select
-              :model-value="shownComparison"
-              @update:model-value="pickComparison"
               v-if="showComparisonPicker && tellMeMoreComparisons.length > 0"
+              :model-value="shownComparison"
               class="comparison-picker"
+              :menu-props="{ width: '24rem' }"
               :items="tellMeMoreComparisons"
               item-title="name"
               item-value="key"
@@ -490,6 +495,7 @@
               persistent-clear
               bg-color="surface"
               :color="accentColor"
+              @update:model-value="pickComparison"
             >
               <template #item="{ props: itemProps, item }">
                 <v-list-item v-bind="itemProps">
@@ -505,6 +511,28 @@
             </v-select>
           </div>
           <div id="right-buttons">
+            <!-- a link to the camera's view, and an image of it; up here, on every screen, so it's found without a
+                 tour step pointing it out -->
+            <share-view
+              v-if="!hideUI"
+              v-slot="{ props: shareProps }"
+              :image="mode"
+              :comparison="shownComparison ?? undefined"
+              :opacity="sliderTowardTopLayer"
+              :object-of-interest="selectedObject?.name ?? undefined"
+            >
+              <icon-button
+                id="share-view-button"
+                :activator-props="shareProps"
+                icon="share-nodes"
+                aria-label="Share this view"
+                :color="accentColor2"
+                :focus-color="accentColor2"
+                tooltip-text="Share this view"
+                tooltip-location="start"
+                size="1x"
+              />
+            </share-view>
             <icon-button
               v-if="kiosk && !fullscreen"
               id="fullscreen-icon"
@@ -541,7 +569,8 @@
             :breakpoints="breakpoints"
             :visible="showScalebar && !zooming"
             class="scalebar"
-          ></scalebar>
+          >
+          </scalebar>
           <!-- no infobox: an object's card only shows once its label is clicked (selectObject), in the tour sheet -->
           <!-- the opacity slider, then the image credit, sit to the left of the logos -->
           <div id="credit-row">
@@ -633,8 +662,10 @@
               <tour-sheet
                 :key="mode"
                 :tour="currentTour"
-                :class="[selectedObject ? 'object-selected' : 'tour-step-selected', { 'object-out-of-view':
-                  selectedObject && !selectedObjectInView }]"
+                :class="[selectedObject ? 'object-selected' : 'tour-step-selected', {
+                  'object-out-of-view':
+                    selectedObject && !selectedObjectInView
+                }]"
                 :show-breadcrumbs="!selectedObject"
                 :hide-next="onPage"
                 :hide-previous="onPage"
@@ -850,7 +881,7 @@
         id="drawer-grab"
         v-touch="{ up: expandDrawer, down: collapseDrawer }"
         type="button"
-        :class="[{'object-out-of-view': selectedObject && !selectedObjectInView}]"
+        :class="[{ 'object-out-of-view': selectedObject && !selectedObjectInView }]"
         :aria-label="drawerCollapsed || !drawerHasPanels ? 'Show panel' : 'Hide panel'"
         :title="drawerCollapsed || !drawerHasPanels ? 'Show panel' : 'Hide panel'"
         @click="toggleDrawerCollapsed"
@@ -891,8 +922,11 @@
             value="tell-me-more"
           >
             <tell-me-more
+              v-model:alternate="alternateImageA"
+              :show-alternate="mode === 1 && mainImageInView"
               :title="currentTourTitle"
               :place="topLevelPlaces[mode]"
+              :alternate-text="mode === 1 ? grismDescription : undefined"
             />
           </tab-page>
         </tabbed-sheet>
@@ -1037,11 +1071,11 @@ import {
   blurActiveElement,
   useWWTKeyboardControls,
   createTrackingTimer,
-  useUserExperienceRating,
   CDSPrivacyPolicy,
   DataCollectionOptOutFooter,
   simpleMarkdownParse,
 } from "@cosmicds/vue-toolkit";
+import { useUserExperienceRating } from "./privacy/useUserExperience";
 import UserExperienceDialog from "./privacy/UserExperienceDialog.vue";
 import { useGtagConsent } from "./privacy/useGtagConsent";
 import { usePrivacy } from "./privacy/usePrivacy";
@@ -1077,6 +1111,9 @@ const keyboardControls = useWWTKeyboardControls(store);
 const fullscreen = useFullscreen();
 const hideUI = computed(() => fullscreen.value && !kiosk);
 
+const devFromEnv = import.meta.env.VITE_DEV_BRANCH;
+const onDev = devFromEnv != undefined ? devFromEnv.toLowerCase() === "true" : window.location.pathname.split("/").includes("dev");
+
 // TODO: Determine this in a better way
 const display = useDisplay();
 const theme = useTheme();
@@ -1100,6 +1137,23 @@ watch(showBrightnessContrast, (show) => {
   }
 });
 
+function showAlternateImage(mode: Mode, on: boolean) {
+  if (mode !== 1) return;
+  if (on && grismImageset) {
+    store.setForegroundImageByName(grismImageset.get_name());
+  } else {
+    const iset = wtmls[mode].place?.get_studyImageset();
+    if (iset) {
+      store.setForegroundImageByName(iset.get_name());
+    }
+  }
+}
+
+const alternateImageA = ref(false);
+watch(alternateImageA, (alternate: boolean) => {
+  showAlternateImage(1, alternate);
+});
+
 // If we have any A/B testing flags, put them up here so they can be added to the tracking data.
 
 // ?splash=false skips the splash; fixed at load, unlike showSplashScreen, which also goes false when it's closed
@@ -1115,6 +1169,62 @@ const gtagConsent = useGtagConsent(true);
 
 // rating's timeout runs independently of the splash/privacy dialogs, so gate its visibility on both being done first
 const showRatingDialog = computed(() => showRating.value && !showSplashScreen.value && !showDataCollectionOptOut.value && !showImagePicker.value);
+
+let privacyPrefix: string= STORY_NAME;
+if (onDev) {
+  privacyPrefix = `${privacyPrefix}-dev`;
+}
+const {
+  createUserEntry,
+  responseOptOut,
+  userID,
+  showDataCollectionOptOut,
+  showPrivacyPolicyInfo,
+  conditionalShowPrivacyDialog,
+} = usePrivacy({
+  apiKey: CDS_API_KEY,
+  optOutKey: `${privacyPrefix}:optOut`,
+  userIDKey: `${privacyPrefix}:userID`,
+  storyPath: `/${STORY_NAME}`,
+  resetData: resetTrackingData,
+  getData: getTrackingData,
+});
+
+watch(responseOptOut, (newVal) => {
+  if (newVal === false) {
+    gtagConsent.value = true;
+  } else if (newVal === true) {
+    gtagConsent.value = false;
+  }
+  if (newVal !== null) { // answered: the footer's Allow / Opt Out don't close it themselves
+    showDataCollectionOptOut.value = false;
+  }
+});
+
+watch(showDataCollectionOptOut, (isOpen, wasOpen) => {
+  // if we close it without answering, set responseOptOut to false (this is an opt out not an opt in)
+  if (wasOpen && !isOpen && responseOptOut.value === null) {
+    responseOptOut.value = false;
+  }
+});
+
+const {
+  showRating,
+  question,
+  dismiss: dismissRating,
+  optOut: optOutRating,
+  updateUserExperienceInfo,
+  initializePrompt,
+} = useUserExperienceRating({
+  storyPrefix: STORY_NAME,
+  uuid: userID,
+  apiKey: CDS_API_KEY,
+  responseOptOut,
+  timeout: 45_000,
+  questions: ["How do you like this app?"],
+  mixin: true,
+  dev: onDev,
+});
 
 
 /**** END OF FRONTMATTER ****/
@@ -1175,6 +1285,19 @@ const wtmls = orderedTourNames.map((name) => {
     addLayers: false,
   });
 });
+
+let grismImageset: Imageset;
+// the grism image's Tell Me More text, from its WTML's Description, as the main images' come from theirs
+const grismDescription = ref<string>();
+const grismWtml = useWtml(alternateImageAWtml, { addLayers: false });
+grismWtml.ready.then(() => {
+  grismDescription.value = grismWtml.place.htmlDescription;
+  const iset = grismWtml.place.get_studyImageset();
+  if (iset) {
+    grismImageset = iset;
+  }
+});
+
 // each main image's portrait framing from its ImageInfo; widthDeg goes from degrees to ZoomLevel units (a ZoomLevel
 // is 6x the view height)
 orderedTourNames.forEach((name, index) => {
@@ -1247,7 +1370,7 @@ store.waitForReady().then(() => {
       const rc = WWTControl.singleton.renderContext;
       const width = rc.width;
       const height = rc.height;
-      const centerCoord = store.findRADecForScreenPoint({x: width / 2, y: height / 2});
+      const centerCoord = store.findRADecForScreenPoint({ x: width / 2, y: height / 2 });
 
       drawMoon({
         raDeg: centerCoord.ra,
@@ -1282,13 +1405,20 @@ const urlState = useUrlState({ autoUpdate: false, inAddressBar: false, clearOnLo
 const tourFromUrl = ref("");
 urlState.track("tour", tourFromUrl);
 const startingMode = tourOrder.get(tourFromUrl.value as TourName);
-const startTour = !urlState.loadedFromUrl.value.includes("tour") || startingMode !== undefined;
+// a shared link (?view=ra,dec,zoom,roll, see useShareView) opens at its view, with the tour closed
+import { useShareView } from "./composables/useShareView";
+const { sharedView, goToSharedView } = useShareView();
+const startTour = sharedView === null && (!urlState.loadedFromUrl.value.includes("tour") || startingMode !== undefined);
+if (sharedView) {
+  showSplashScreen.value = false;
+  conditionalShowPrivacyDialog();
+}
 
 type Mode = number;
 const mode = ref<Mode>(startingMode ?? 0);
-const modeImages: ("A"|"B"|"C"|"D"|"E"|"F")[] = [];
+const modeImages: ("A" | "B" | "C" | "D" | "E" | "F")[] = [];
 for (const [tour, index] of tourOrder) {
-  modeImages[index] = tour[4] as ("A"|"B"|"C"|"D"|"E"|"F");
+  modeImages[index] = tour[4] as ("A" | "B" | "C" | "D" | "E" | "F");
 }
 const folder = computed(() => {
   const folder = new Folder();
@@ -1337,7 +1467,9 @@ const showPlaceHighlights = computed(
 const atTopLevel = computed(() => zoomDeg.value > SMALL_LABELS_ZOOM);
 
 import { useTrackedElements, checkPointContainedByDiv } from "./composables/useTrackedElements";
-const _ute = useTrackedElements(store);
+// no tolerance: the positions are now to a fraction of a pixel, and holding a label until it's a pixel off would bring
+// back the hops that unrounding them took away
+const _ute = useTrackedElements(store, { pixelTolerance: 0 });
 
 // Offsets are in RA/Dec
 // If you pass them to :offset-x, or :offset-y instead
@@ -1391,7 +1523,7 @@ onMounted(() => {
   if (showWebGL2Warning.value) {
     showSplashScreen.value = false;
     WWTControl.singleton.canvas.setAttribute("hidden", "true");
-    WWTControl.singleton.renderOneFrame = function () {};
+    WWTControl.singleton.renderOneFrame = function () { };
     return;
   }
 
@@ -1431,7 +1563,34 @@ onMounted(() => {
         positionSet.value = true;
         layersLoaded.value = true;
         active.value = true;
-        gotoMainImage(mode.value, true);
+        if (sharedView) {
+          // onMove picks the image in view (mode), but only gotoTarget (gotoMainImage) would put it in front and
+          // show it (WWT's foreground opacity starts at 0), so that's done here once the camera is there
+          goToSharedView()?.then(() => {
+            onMove();
+            mode.value = sharedView.image ?? 0;
+            setMainImage(mode.value);
+            comparisonsWtml.ready.then(() => {
+              if (sharedView.object) {
+                const object = objectOfInterestByName(sharedView.object);
+                if (object) {
+                  selectedObject.value = object;
+                  exploring.value = true;
+                  showTour.value = true;
+                }
+              }
+              if (sharedView.comparison) {
+                showComparison(sharedView.comparison as ComparisonKey);
+              }
+              if (sharedView.opacity) {
+                sliderTowardTopLayer.value = sharedView.opacity;
+              }
+              store.setForegroundOpacity(opacity.value);
+            });
+          });
+        } else {
+          gotoMainImage(mode.value, true);
+        }
         // with ?splash=false there's no splash to close, so the tour starts here. Not when the splash was shown
         // and closed before loading finished: its buttons have already chosen tour or explore
         if (splashSkipped) {
@@ -1959,6 +2118,7 @@ import { useTour } from "./composables/useTour";
 import { tourTitles, comparisons, comparisonsWtmlFile, type ComparisonKey } from "./disembargo";
 import { comparisonDescription, comparisonOpacity, comparisonPlace, flyToComparison, flyToView, mainImageFit, setComparisonsWtml, setMainImageFit, shownComparison, showComparison, type ObjectOfInterest } from "./tour/tourActions";
 import type { SliderEndOption } from "./components/SliderEndPicker.vue";
+import { alternateImageAWtml } from "./tourIndex";
 
 // The top slider, from 0 (the image underneath) to 1 (the layer on top fully shown). With a comparison up it fades
 // the comparison over Roman (comparisonOpacity), otherwise Roman over the all-sky background (opacity, 0-100).
@@ -1993,6 +2153,10 @@ const currentTourTitle = computed(() => tourTitles.get(currentTourName.value) ??
 const currentImageInfo = computed(() => tourParts[currentTourName.value].info);
 const { height, width, smAndDown } = useDisplay();
 const resetBeforeNext = ref(false);
+
+function objectOfInterestByName(name: string): ObjectOfInterest | null {
+  return currentObjectsOfInterest.value.find(object => object.name === name) ?? null;
+}
 
 /** app tracking setup */
 const active = ref(false);
@@ -2069,59 +2233,6 @@ function getTrackingData() {
   return data;
 }
 
-const {
-  createUserEntry,
-  responseOptOut,
-  userID,
-  showDataCollectionOptOut,
-  showPrivacyPolicyInfo,
-  conditionalShowPrivacyDialog,
-} = usePrivacy({
-  apiKey: CDS_API_KEY,
-  optOutKey: `${STORY_NAME}:optOut`,
-  userIDKey: `${STORY_NAME}:userID`,
-  storyPath: `/${STORY_NAME}`,
-  resetData: resetTrackingData,
-  getData: getTrackingData,
-});
-
-watch(responseOptOut, (newVal) => {
-  if (newVal === false) {
-    gtagConsent.value = true;
-  } else if (newVal === true) {
-    gtagConsent.value = false;
-  }
-  if (newVal !== null) { // answered: the footer's Allow / Opt Out don't close it themselves
-    showDataCollectionOptOut.value = false;
-  }
-});
-
-watch(showDataCollectionOptOut, (isOpen, wasOpen) => {
-  // if we close it without answering, set responseOptOut to false (this is an opt out not an opt in)
-  if (wasOpen && !isOpen && responseOptOut.value === null) {
-    responseOptOut.value = false;
-  }
-});
-
-const {
-  showRating,
-  question,
-  dismiss: dismissRating,
-  optOut: optOutRating,
-  updateUserExperienceInfo,
-  initializePrompt,
-} = useUserExperienceRating({
-  storyPrefix: STORY_NAME,
-  uuid: userID,
-  apiKey: CDS_API_KEY,
-  responseOptOut,
-  timeout: 45_000,
-  questions: ["How do you like this app?"],
-  mixin: true,
-});
-
-
-
 
 // The visitor moving the image out of view closes the tour; a tour step's own camera move never does, even one
 // that looks away from the image. So this tracks who moved the camera last: set when the visitor presses or
@@ -2151,6 +2262,10 @@ watch(() => [currentTour.value, currentTour.value?.stepIndex.value] as const, ([
 watch([mainImageInView, mode], ([inView, newMode], [, oldMode]) => {
   if (visitorMovedCamera.value && (!inView || newMode !== oldMode)) {
     showTour.value = false;
+  }
+  sheet.value = null;
+  if (newMode === 1) {
+    alternateImageA.value = false;
   }
 });
 
@@ -2528,6 +2643,20 @@ function comparisonPickerChosen(on: boolean | null) {
     showComparison(null);
   }
 }
+// Phones (isMobile, Vuetify's xs: under 600px wide) aren't offered Comparison Images or Coordinates; their checkboxes
+// are left out of the controls. Shrinking the window to a phone's width with either on turns it off first, as unticking
+// it would (so a comparison from the picker goes too), rather than leaving it on with no checkbox to turn it off. A
+// watcher runs before the render that drops the checkboxes. Widening again leaves them off.
+watch(isMobile, (phone: boolean) => {
+  if (!phone) {
+    return;
+  }
+  if (showComparisonPicker.value) {
+    showComparisonPicker.value = false;
+    comparisonPickerChosen(false);
+  }
+  showCoordinates.value = false;
+});
 // A card and its comparison come and go together: clearing with the X closes an open card (many cards are written
 // about their comparison image, so one left without it wouldn't make sense), as does picking a comparison that isn't
 // the card's own
@@ -2865,6 +2994,7 @@ html {
   &::-webkit-scrollbar {
     display: none;
   }
+
   scrollbar-color: rgb(var(--v-theme-color-tone-1)) transparent;
 }
 
@@ -2919,6 +3049,7 @@ body {
 .fade-leave-active {
   transition: opacity 0.3s;
 }
+
 .fade-enter,
 .fade-leave-to {
   opacity: 0;
@@ -2961,6 +3092,13 @@ main.v-main {
   aspect-ratio: 1.3 / 1;
 }
 
+// the two button columns at least a button wide, so the image's name between them stays centred: on phones and tablets
+// the left one is empty (its buttons are in the bar) while the right one has the share button
+#left-buttons,
+#right-buttons {
+  min-width: 40px;
+}
+
 #right-buttons {
   grid-column: 3;
   justify-self: end;
@@ -2981,16 +3119,16 @@ main.v-main {
   border-width: 2px !important;
 
   // !important beats the icons' inline sizes
-  > .v-icon {
+  >.v-icon {
     font-size: 20px !important;
     width: 20px !important;
     height: 20px !important;
   }
 
-  @media (width <= 600px) {
+  @media (width <=600px) {
     padding: 6px !important;
 
-    > .v-icon {
+    >.v-icon {
       font-size: 18px !important;
       width: 18px !important;
       height: 18px !important;
@@ -2999,11 +3137,11 @@ main.v-main {
 }
 
 // on phones the bar's buttons are about 20% smaller than the top ones there: 28px across rather than 34
-@media (width <= 600px) {
+@media (width <=600px) {
   #drawer-bar .icon-wrapper {
     padding: 5px !important;
 
-    > .v-icon {
+    >.v-icon {
       font-size: 14px !important;
       width: 14px !important;
       height: 14px !important;
@@ -3031,7 +3169,7 @@ main.v-main {
   align-items: flex-end;
   gap: 10px;
 
-  > * {
+  >* {
     pointer-events: auto;
   }
 }
@@ -3039,6 +3177,7 @@ main.v-main {
 
 #body-logos {
   align-self: flex-end;
+
   img {
     margin-inline: 0.5rem;
   }
@@ -3229,7 +3368,7 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
     }
   }
 
-   .scrollable {
+  .scrollable {
     overflow-y: auto;
   }
 
@@ -3253,12 +3392,8 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
 
   // This prevents the tabs from having some extra space to the left when the screen is small
   // (around 400px or less)
-  .v-tabs:not(.v-tabs--vertical).v-tabs--right
-    > .v-slide-group--is-overflowing.v-tabs-bar--is-mobile:not(.v-slide-group--has-affixes)
-    .v-slide-group__next,
-  .v-tabs:not(.v-tabs--vertical):not(.v-tabs--right)
-    > .v-slide-group--is-overflowing.v-tabs-bar--is-mobile:not(.v-slide-group--has-affixes)
-    .v-slide-group__prev {
+  .v-tabs:not(.v-tabs--vertical).v-tabs--right>.v-slide-group--is-overflowing.v-tabs-bar--is-mobile:not(.v-slide-group--has-affixes) .v-slide-group__next,
+  .v-tabs:not(.v-tabs--vertical):not(.v-tabs--right)>.v-slide-group--is-overflowing.v-tabs-bar--is-mobile:not(.v-slide-group--has-affixes) .v-slide-group__prev {
     display: none;
   }
 }
@@ -3273,6 +3408,7 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
   flex-direction: column;
   align-items: flex-end;
 }
+
 .place-info.place-info-tall {
   max-width: 60%;
   top: 20px;
@@ -3376,7 +3512,8 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
   border-radius: 5px;
   font-size: var(--default-font-size);
 
-  .v-input, .v-label {
+  .v-input,
+  .v-label {
     font-size: inherit;
   }
 
@@ -3439,7 +3576,8 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
 .infobox.small-size {
   overflow-y: visible;
 }
-#app details.expansion-panel[open] > summary > strong {
+
+#app details.expansion-panel[open]>summary>strong {
   font-size: 1.2em;
 }
 
@@ -3465,7 +3603,7 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
   // the row spans the bottom of the sky now, so only what's in it should catch the pointer
   pointer-events: none;
 
-  > * {
+  >* {
     pointer-events: auto;
   }
 
@@ -3539,6 +3677,7 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
 #app details.expansion-panel {
   border-radius: 0.5em;
 }
+
 #app .fv-root.folder-view {
   border-radius: 0.5em;
   padding: calc(0.75em / 2);
@@ -3703,7 +3842,8 @@ h4 {
 
 /* floats the tour at the bottom left, its bottom edge level with the image credit's box in the lower right */
 #tour-location.tour-floating {
-  position: absolute;;
+  position: absolute;
+  ;
   left: 1rem;
   // Level with the opacity slider's bottom, which is 8px up: #bottom-content's 8px (the slider is the tallest thing
   // in #credit-row, so centring doesn't raise it). Less the sheet's own 0.25rem (4px) margin. Static, so it needs
@@ -3843,7 +3983,7 @@ h4 {
   letter-spacing: 0.06em;
   color: rgb(var(--v-theme-secondary));
 
-  @media (width <= 600px) {
+  @media (width <=600px) {
     font-size: 11px;
   }
 }
@@ -3881,7 +4021,7 @@ h4 {
 // 10px above the card's own top (the line's 2px and the open strip's 14px, less 6px). The card lets it show there
 // (overflow, above); it's later in the page than the strip, so it's on top and takes its own taps.
 // Tell Me More's X does the same (#drawer.drawer-bar .info-sheet, below).
-#drawer.drawer-bottom.drawer-bar #tour-location.tour-docked .tour-sheet.info-box > .tour-sheet-close {
+#drawer.drawer-bottom.drawer-bar #tour-location.tour-docked .tour-sheet.info-box>.tour-sheet-close {
   top: -10px;
 }
 
@@ -3909,7 +4049,7 @@ h4 {
   background-color: var(--overlay-scrim);
   backdrop-filter: blur(var(--overlay-scrim-blur));
 
-  > .overlay-box {
+  >.overlay-box {
     width: 90%;
     height: 90%;
     display: flex;
@@ -3919,7 +4059,7 @@ h4 {
   }
 
   // the "i" pages' sheet fills its box, and scrolls inside it
-  .overlay-box > .info-overlay {
+  .overlay-box>.info-overlay {
     flex: 1 1 auto;
     min-height: 0;
   }
@@ -3973,6 +4113,7 @@ h4 {
     border: 1px solid rgb(var(--v-theme-secondary));
     border-radius: 50%;
   }
+
   display: grid;
   // columns sized to their content, so the wider one (Webb and Hubble side by side) gets the room it needs
   grid-template-columns: auto auto;
@@ -3980,8 +4121,8 @@ h4 {
   column-gap: 8px;
   align-content: start;
 
-  > [role="group"],
-  > .options-adjust {
+  >[role="group"],
+  >.options-adjust {
     display: contents;
   }
 
@@ -3996,19 +4137,46 @@ h4 {
     white-space: nowrap;
   }
 
-  > .options-divider {
+  >.options-divider {
     display: none;
   }
 
   // grid-row and grid-column rather than grid-area: Less reads "1 / 2" as a division
-  .options-roman { grid-row: 1; grid-column: 1; }
-  .options-poi { grid-row: 1; grid-column: 2; }
-  .options-circle { grid-row: 2; grid-column: 2; padding-left: 20px; }
-  .options-opacity { grid-row: 3; grid-column: 1; }
-  .options-adjust-row { grid-row: 3; grid-column: 2; }
+  .options-roman {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .options-poi {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .options-circle {
+    grid-row: 2;
+    grid-column: 2;
+    padding-left: 20px;
+  }
+
+  .options-opacity {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .options-adjust-row {
+    grid-row: 3;
+    grid-column: 2;
+  }
+
   // no width of its own (width 0, then stretched to its area), so it doesn't widen the columns it spans, which would
   // move the right-hand column over as it opens
-  .options-adjust-sliders { grid-row: 4; grid-column-start: 1; grid-column-end: 3; width: 0; min-width: 100%; }
+  .options-adjust-sliders {
+    grid-row: 4;
+    grid-column-start: 1;
+    grid-column-end: 3;
+    width: 0;
+    min-width: 100%;
+  }
 
   // Webb and Hubble side by side in row 2, indented under Roman View (their caption is hidden, above). The widest
   // row, so the indent is kept small enough for the two columns to fit a 360px phone
@@ -4035,7 +4203,7 @@ h4 {
 // room between them for the opacity slider's row, which reaches up to 50px above the drawer: 58px leaves 8px over it.
 // Centred, and capped at about a large phone's width. No scrim, and only the panel takes clicks, so the sky around it
 // can still be dragged and zoomed (to see the image change as the sliders move); the bar's Controls button closes it.
-.v-dialog.v-dialog--fullscreen > .v-overlay__content.above-bar.controls-overlay {
+.v-dialog.v-dialog--fullscreen>.v-overlay__content.above-bar.controls-overlay {
   // (Vuetify's dialog content is a column: justify-content places it top to bottom, align-items side to side)
   justify-content: flex-end;
   align-items: center;
@@ -4045,7 +4213,7 @@ h4 {
   pointer-events: none;
 
   // the two-column grid (.options-two-column, above)
-  > #options-content {
+  >#options-content {
     // in the overlay's flow, rather than the floating panel's place under the button column
     position: relative;
     inset: auto;
@@ -4061,17 +4229,17 @@ h4 {
 }
 
 // With the opacity slider down (opacitySliderShown), in its place: 8px above the drawer
-.v-dialog.v-dialog--fullscreen > .v-overlay__content.above-bar.controls-overlay.no-slider {
+.v-dialog.v-dialog--fullscreen>.v-overlay__content.above-bar.controls-overlay.no-slider {
   padding-bottom: calc(var(--drawer-bottom-height) - var(--bar-height) + 8px);
 }
 
 // Where there's room (controlsBesideSlider), at the bottom left instead, 8px above the drawer, 400px wide; the opacity
 // slider's row makes room for it on its left (the box, and 1rem either side), so the slider sits to its right
-.v-dialog.v-dialog--fullscreen > .v-overlay__content.above-bar.controls-overlay.beside-slider {
+.v-dialog.v-dialog--fullscreen>.v-overlay__content.above-bar.controls-overlay.beside-slider {
   align-items: flex-start;
   padding-bottom: calc(var(--drawer-bottom-height) - var(--bar-height) + 8px);
 
-  > #options-content {
+  >#options-content {
     width: 400px;
   }
 }
@@ -4083,7 +4251,7 @@ h4 {
 // On phones (the bar's breakpoint), the sliders' names and values a size smaller and their rows 20px rather than 24px
 // (still clear of the 12px thumbs), to keep the overlay short
 @media (max-width: 600px) {
-  .v-dialog.v-dialog--fullscreen > .v-overlay__content.above-bar.controls-overlay > #options-content {
+  .v-dialog.v-dialog--fullscreen>.v-overlay__content.above-bar.controls-overlay>#options-content {
     .options-adjust-sliders {
       font-size: 0.85em;
       column-gap: 6px;
@@ -4192,14 +4360,14 @@ h4 {
       white-space: nowrap;
     }
 
-    > .options-divider {
+    >.options-divider {
       display: none;
     }
   }
 }
 
 // the info sheet in the side drawer takes the room above the controls', as the tour does
-#drawer.drawer-side #drawer-panels > .info-sheet {
+#drawer.drawer-side #drawer-panels>.info-sheet {
   flex: 1 1 0;
   min-height: 0;
   height: auto;
@@ -4224,7 +4392,7 @@ h4 {
   width: 0;
   min-width: 100%;
 
-  .bc-control + .bc-control > .bc-icon {
+  .bc-control+.bc-control>.bc-icon {
     margin-inline-start: 0;
   }
 }
@@ -4270,7 +4438,7 @@ h4 {
   align-items: center;
   gap: 8px;
 
-  > .v-input {
+  >.v-input {
     flex: none;
   }
 }
@@ -4347,7 +4515,7 @@ h4 {
   --tour-text-max-width: calc(36 * var(--default-font-size));
 
   // the bottom row (Back, the dots and Next) the same width as the text, under it
-  > .tour-text-controls {
+  >.tour-text-controls {
     width: 100%;
     max-width: var(--tour-text-max-width);
     margin-inline: auto;
@@ -4373,7 +4541,7 @@ h4 {
     margin-bottom: auto;
   }
 
-  > * {
+  >* {
     width: 100%;
     max-width: var(--tour-text-max-width);
     margin-inline: auto;
@@ -4418,6 +4586,7 @@ h4 {
 }
 
 #app.bottom-drawer-open {
+
   .user-experience-teaser.attention-hook,
   #cds-user-experience.rating-root {
     bottom: calc(var(--drawer-bottom-height) + 5px);
